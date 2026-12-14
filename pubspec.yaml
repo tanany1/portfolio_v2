@@ -1,57 +1,58 @@
 name: portfolio
-description: A new Flutter project.
-# The following line prevents the package from being accidentally published to
-# pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
-
+description: Ahmed Mohamed Ali’s portfolio of apps, web platforms and interactive installations.
+publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: '>=2.19.2 <3.0.0'
+  sdk: '>=3.9.0 <4.0.0'
 
 dependencies:
-  auto_size_text: ^3.0.0
-  cached_network_image: ^3.2.3
-  cupertino_icons: ^1.0.2
-  equatable: ^2.0.5
   flutter:
     sdk: flutter
-  flutter_bloc: ^8.1.2
-  flutter_svg: ^2.0.2
-  font_awesome_flutter: ^11.0.0
-  shimmer: ^2.0.0
-  universal_html: ^2.0.9
+  cupertino_icons: ^1.0.8
+  flutter_svg: ^2.3.0
+  shared_preferences: ^2.5.4
   url_launcher: ^6.3.1
 
 dev_dependencies:
-  flutter_lints: ^2.0.0
   flutter_test:
     sdk: flutter
-
-  flutter_launcher_icons: "^0.12.0"
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.12.0
 
 flutter_icons:
   android: "launcher_icon"
   ios: true
   image_path: "assets/images/portfolio_icon.png"
-  min_sdk_android: 21 # android min sdk min:16, default 21
+  min_sdk_android: 21
   web:
     generate: true
     image_path: "assets/images/portfolio_icon.png"
 
-
 flutter:
-
   uses-material-design: true
-  # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/images/
-
+    - assets/images/dev_img.png
+    - assets/covers/
+    - assets/fonts/dm-sans-LICENSE.txt
+    - assets/fonts/space-grotesk-LICENSE.txt
+    - assets/fonts/ibm-plex-mono-LICENSE.txt
   fonts:
-    - family: Poppins
+    - family: Space Grotesk
       fonts:
-        - asset: assets/fonts/Poppins-Regular.ttf
-        - asset: assets/fonts/Poppins-SemiBold.ttf
-          weight: 600
-        - asset: assets/fonts/Poppins-Bold.ttf
+        - asset: assets/fonts/space-grotesk700.ttf
           weight: 700
+    - family: DM Sans
+      fonts:
+        - asset: assets/fonts/dm-sans400.ttf
+          weight: 400
+        - asset: assets/fonts/dm-sans500.ttf
+          weight: 500
+        - asset: assets/fonts/dm-sans600.ttf
+          weight: 600
+        - asset: assets/fonts/dm-sans700.ttf
+          weight: 700
+    - family: IBM Plex Mono
+      fonts:
+        - asset: assets/fonts/ibm-plex-mono500.ttf
+          weight: 500

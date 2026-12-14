@@ -1,29 +1,24 @@
-import 'package:flutter/material.dart';
-
 class Project {
-  final String name;
-  final String imageUrl;
-  final String description;
-  final String? githubRepoLink;
-  final String? previewLink;
-  final List<String> tags;
-  final String category;
-  final bool isFeatured;
-  final IconData primaryIcon;
-  final List<String> features;
-  final List<String> screenshots;
-
   const Project({
+    required this.slug,
     required this.name,
-    required this.imageUrl,
+    required this.category,
     required this.description,
-    this.githubRepoLink,
-    this.previewLink,
-    this.tags = const [],
-    this.category = 'Mobile',
-    this.isFeatured = false,
-    this.primaryIcon = Icons.phone_android_rounded,
-    this.features = const [],
-    this.screenshots = const [],
+    required this.tags,
+    required this.features,
+    this.repository,
+    this.cover,
   });
+  final String slug, name, category, description;
+  final List<String> tags, features;
+  final String? repository;
+  final ({String caption, String label, int order})? cover;
+  String get artwork => 'assets/covers/$slug.svg';
+
+  bool matches(String query) => [
+    name,
+    category,
+    ...tags,
+    description,
+  ].join(' ').toLowerCase().contains(query.trim().toLowerCase());
 }

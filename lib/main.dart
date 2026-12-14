@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import 'bloc_observer.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'portfolio_app.dart';
 
-void main() {
-  Bloc.observer = MyBlocObserver();
-  runApp(const PortfolioApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  SharedPreferences? preferences;
+  try {
+    preferences = await SharedPreferences.getInstance();
+  } catch (error) {
+    debugPrint('Theme storage is unavailable: $error');
+  }
+  runApp(PortfolioApp(preferences: preferences));
 }

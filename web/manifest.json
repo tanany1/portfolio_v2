@@ -1,11 +1,11 @@
 {
-    "name": "Ahmed Mohamed Ali",
-    "short_name": "Ahmed Mohamed Ali",
+    "name": "My Portfolio | Ahmed Mohamed Ali",
+    "short_name": "My Portfolio",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#181916",
+    "theme_color": "#181916",
+    "description": "Apps, web platforms and interactive installations by Ahmed Mohamed Ali.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

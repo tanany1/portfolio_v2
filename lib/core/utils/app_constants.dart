@@ -1,345 +1,603 @@
-import 'package:flutter/material.dart';
-
-import '../../data/models/custom_service.dart';
 import '../../data/models/project.dart';
-import 'app_assets.dart';
 
-abstract class AppConstants {
-  static const double appBarHeight = 80;
+const projects = [
+  Project(
+    slug: 'agrihope',
+    name: "AgriHope",
+    category: 'AI',
+    description:
+        "AgriHope brings crop recommendations, soil analysis and plant disease detection into one desktop app. Farmers can compare model predictions with live sensor readings and weather forecasts.",
+    tags: [
+      "Flutter Desktop",
+      "AI Models",
+      "IoT Hardware",
+      "Chatbot",
+      "Weather API",
+    ],
+    features: [
+      "AI Crop & Soil health diagnosis",
+      "Real-time IoT sensors telemetry",
+      "Interactive AI farming assistant chatbot",
+      "Live weather forecasts & irrigation alerts",
+    ],
+    repository: 'https://github.com/tanany1/agri_hope',
+    cover: (
+      caption: 'Combine crop predictions with live soil readings.',
+      label: 'AI / DESKTOP',
+      order: 2,
+    ),
+  ),
+  Project(
+    slug: 'talabat-tap-match',
+    name: "Talabat Tap & Match",
+    category: 'Interactive',
+    description:
+        "A timed matching game for a Talabat Egypt campaign. Players flip cards to find pairs while the desktop app tracks scores and rewards.",
+    tags: [
+      "Flutter Desktop",
+      "Interactive Game",
+      "Talabat Campaign",
+      "Animations",
+    ],
+    features: [
+      "Real-time timer and scoring engine",
+      "Animated card flips",
+      "Interactive brand marketing touchpoint",
+      "High-score leaderboard integration",
+    ],
+    repository: 'https://github.com/tanany1/talabat_tab_match',
+    cover: (
+      caption: 'Match pairs against the clock to earn rewards.',
+      label: 'GAME / DESKTOP',
+      order: 3,
+    ),
+  ),
+  Project(
+    slug: 'booth-usher-app',
+    name: "Booth Usher App",
+    category: 'IoT & Hardware',
+    description:
+        "Event staff tap attendee cards to check balances, award points and redeem prizes. The app caches updates when connectivity drops.",
+    tags: [
+      "Flutter Mobile",
+      "NFC Tech",
+      "Event Operations",
+      "Real-time Points",
+    ],
+    features: [
+      "Instant NFC tag read/write protocol",
+      "Fast attendee balance management",
+      "Offline fallback caching",
+      "Cloud synchronization dashboard",
+    ],
+    repository: 'https://github.com/tanany1/booth_usher',
+    cover: (
+      caption: 'Scan event passes, track points and redeem prizes.',
+      label: 'NFC / MOBILE',
+      order: 1,
+    ),
+  ),
+  Project(
+    slug: 'neuro-balance',
+    name: "Neuro Balance",
+    category: 'Healthcare',
+    description:
+        "A mobile companion for people living with multiple sclerosis. It keeps symptom logs, medication reminders, doctor conversations and physical therapy videos together.",
+    tags: [
+      "Flutter Mobile",
+      "Healthcare",
+      "Doctor Chat",
+      "Firebase",
+      "Clean Arch",
+    ],
+    features: [
+      "Symptom log & health trend visualization",
+      "Medication reminder push notifications",
+      "Direct doctor consultation chat",
+      "Curated physical therapy video library",
+    ],
+    repository: 'https://github.com/tanany1/neuro_balance',
+    cover: (
+      caption: 'Log symptoms and follow a treatment schedule.',
+      label: 'HEALTHCARE / MOBILE',
+      order: 4,
+    ),
+  ),
+  Project(
+    slug: 'dr-buzzy',
+    name: "Dr. Buzzy",
+    category: 'Healthcare',
+    description:
+        "An educational app for children aged five to ten. Animated stories and short games introduce nutrition, diabetes and everyday health habits.",
+    tags: [
+      "Flutter Mobile",
+      "Pediatric Health",
+      "Gamification",
+      "Interactive UI",
+    ],
+    features: [
+      "Kid-friendly animated character illustrations",
+      "Educational interactive story modules",
+      "Healthy nutrition mini-games",
+      "Parental progress dashboard",
+    ],
+    repository: 'https://github.com/tanany1/dr_buzzy',
+  ),
+  Project(
+    slug: 'smart-farming-iot',
+    name: "Smart Farming IoT",
+    category: 'IoT & Hardware',
+    description:
+        "A Flutter dashboard displays soil moisture and temperature from ESP32 sensors. Users can check irrigation history and switch pumps remotely.",
+    tags: [
+      "Flutter Mobile",
+      "IoT Sensors",
+      "Firebase Realtime",
+      "Hardware Control",
+    ],
+    features: [
+      "Realtime Firebase DB sensor streaming",
+      "Automated & manual pump relay triggers",
+      "Soil moisture threshold alerts",
+      "Historical environmental graph charts",
+    ],
+    repository: 'https://github.com/tanany1/smart_farming',
+  ),
+  Project(
+    slug: 'smart-garden',
+    name: "Smart Garden",
+    category: 'IoT & Hardware',
+    description:
+        "A mobile control panel schedules watering and sends valve commands through Firebase Realtime Database.",
+    tags: [
+      "Flutter Mobile",
+      "Hardware Integration",
+      "Firebase Console",
+      "Automation",
+    ],
+    features: [
+      "One-touch valve control",
+      "Scheduled watering automation",
+      "Live system status heartbeat",
+    ],
+    repository: 'https://github.com/tanany1/smart_farming',
+  ),
+  Project(
+    slug: 'nfc-manager-pro',
+    name: "NFC Manager Pro",
+    category: 'IoT & Hardware',
+    description:
+        "An NFC utility reads and writes card data, inspects tag capacity and saves payloads for repeated use.",
+    tags: ["Flutter Mobile", "NFC Protocols", "NDEF Records", "Hardware"],
+    features: [
+      "NDEF text, URL, and raw payload writing",
+      "Tag lock and memory inspection",
+      "Saved tag history repository",
+    ],
+    repository: 'https://github.com/tanany1/nfc',
+  ),
+  Project(
+    slug: 'pregnancy-companion',
+    name: "Pregnancy Companion",
+    category: 'Healthcare',
+    description:
+        "A pregnancy journal organizes milestones, trimester information and tracking tools by week.",
+    tags: [
+      "Flutter Mobile",
+      "Maternal Health",
+      "Trimester Guide",
+      "Medication Safety",
+    ],
+    features: [
+      "Week-by-week baby growth graphics",
+      "Medication directory search",
+      "Kick counter and contraction timer",
+    ],
+    repository: 'https://github.com/tanany1/pregnancy',
+  ),
+  Project(
+    slug: 'vitalogy-supplement-guide',
+    name: "Vitalogy Supplement Guide",
+    category: 'Healthcare',
+    description:
+        "A reference app lets users browse vitamins and minerals, explore food sources and build a personal list.",
+    tags: [
+      "Flutter Mobile",
+      "Vitamins & Minerals",
+      "Health Advice",
+      "REST API",
+    ],
+    features: [
+      "Interactive questionnaire",
+      "Searchable supplement directory",
+      "Daily planning view",
+    ],
+    repository: 'https://github.com/tanany1/vitamin',
+  ),
+  Project(
+    slug: 'sugar-pop-diabetes-log',
+    name: "Sugar Pop Diabetes Log",
+    category: 'Healthcare',
+    description:
+        "A mobile log keeps glucose readings, meals and insulin entries together. Users can review trends and export a report.",
+    tags: [
+      "Flutter Mobile",
+      "Glucose Tracking",
+      "Health Analytics",
+      "Local DB",
+    ],
+    features: [
+      "Meal-tagged glucose logging (pre/post)",
+      "Visual blood sugar trend graphs",
+      "PDF report export for doctors",
+    ],
+    repository: 'https://github.com/tanany1/Sugar_pop',
+  ),
+  Project(
+    slug: 'talabat-vending-machine',
+    name: "Talabat Vending Machine",
+    category: 'Interactive',
+    description:
+        "A touchscreen quiz connects to a physical vending machine. Winning a timed round triggers a prize dispenser.",
+    tags: [
+      "Flutter Desktop",
+      "Vending Hardware",
+      "Interactive Quiz",
+      "Custom UI",
+    ],
+    features: [
+      "Touchscreen kiosk interface design",
+      "Hardware serial port dispenser trigger",
+      "Dynamic quiz randomized pool",
+    ],
+    repository: 'https://github.com/tanany1/talabat',
+  ),
+  Project(
+    slug: 'feastly-app',
+    name: "Feastly App",
+    category: 'Mobile',
+    description:
+        "A recipe explorer uses TheMealDB to search by ingredient, show cooking steps and save recipes for later.",
+    tags: ["Flutter Mobile", "TheMealDB API", "BLoC State", "Recipe Explorer"],
+    features: [
+      "Ingredient and category search filters",
+      "Step-by-step cooking guide with YouTube embeds",
+      "Bookmark favorite recipes locally",
+    ],
+    repository: 'https://github.com/Galal-20/feastly',
+  ),
+  Project(
+    slug: 'islami-app',
+    name: "Islami App",
+    category: 'Mobile',
+    description:
+        "A mobile app combines Quran audio, prayer times, morning and evening readings and a digital counter.",
+    tags: ["Flutter Mobile", "Quran Audio", "Prayer Times", "Tasbeeh Counter"],
+    features: [
+      "Surah audio streaming and local playback",
+      "Interactive electronic tasbeeh counter",
+      "Daily morning and evening Azkar",
+    ],
+    repository: 'https://github.com/tanany1/Islami-app',
+  ),
+  Project(
+    slug: 'todo',
+    name: "Todo",
+    category: 'Mobile',
+    description:
+        "An offline task planner uses Hive to store tasks, priorities and due dates between sessions.",
+    tags: ["Flutter Mobile", "Hive DB", "CRUD Operations", "Dark Theme"],
+    features: [
+      "Fast persistent Hive storage",
+      "Priority tagging and category grouping",
+      "Due-date reminder alarms",
+    ],
+    repository: 'https://github.com/tanany1/ToDo-App',
+  ),
+  Project(
+    slug: 'news-pulse-world',
+    name: "News Pulse World",
+    category: 'Mobile',
+    description:
+        "A news reader organizes stories by topic and caches articles for offline reading.",
+    tags: ["Flutter Mobile", "News API", "Dio / Retrofit", "Category Filter"],
+    features: [
+      "Real-time news feeds with pagination",
+      "In-app webview article browser",
+      "Cached news for offline reading",
+    ],
+    repository: 'https://github.com/tanany1/news_app',
+  ),
+  Project(
+    slug: 'movie-hub',
+    name: "Movie Hub",
+    category: 'Mobile',
+    description:
+        "A movie and television browser uses TMDB to search titles, review casts and watch trailers.",
+    tags: ["Flutter Mobile", "TMDB API", "Video Trailers", "Shimmer Loading"],
+    features: [
+      "Dynamic movie search with debounce",
+      "Cast & crew biographies",
+      "Shimmer skeleton loading states",
+    ],
+    repository: 'https://github.com/tanany1/movie_task',
+  ),
+  Project(
+    slug: 'talabat-partner-check-in',
+    name: "Talabat Partner Check-in",
+    category: 'Events',
+    description:
+        "Staff scan invitations, review walk-ins and confirm seating against a live table map.",
+    tags: ["React", "TypeScript", "Express", "PostgreSQL"],
+    features: [
+      "Scan a QR invitation or record a walk-in at the gate.",
+      "Review arrival status and assign a table before seating.",
+      "Check the live table map for open seats and completed registrations.",
+    ],
+  ),
+  Project(
+    slug: 'interactive-led-floor',
+    name: "Interactive LED Floor",
+    category: 'IoT & Hardware',
+    description:
+        "Footstep coordinates appear on an LED floor as glowing trails against a calibration grid.",
+    tags: ["ESP32", "Node.js", "WebSocket", "Canvas"],
+    features: [
+      "An ESP32 sends normalized coordinates over UDP.",
+      "A Node.js bridge forwards each reading to the connected browser.",
+      "The canvas draws a glowing marker and lets the trail fade against a calibration grid.",
+    ],
+  ),
+  Project(
+    slug: 'cairo-bites-inbox',
+    name: "Cairo Bites Inbox",
+    category: 'Web',
+    description:
+        "An event team can read and reply to messages in a shared inbox and sync records to Google Sheets.",
+    tags: ["Node.js", "Express", "Socket.IO", "WhatsApp Cloud API"],
+    features: [
+      "Incoming WhatsApp messages appear in a shared browser inbox.",
+      "Socket.IO keeps read status and replies in sync across tabs.",
+      "A Google Apps Script integration sends records to a spreadsheet.",
+    ],
+  ),
+  Project(
+    slug: 'hover-album',
+    name: "Hover Album",
+    category: 'IoT & Hardware',
+    description:
+        "A visitor moves a hand over a sensor podium to turn the pages of a photo album on an LED wall.",
+    tags: ["LiDAR", "Web Serial", "JavaScript"],
+    features: [
+      "The display arranges event photos in two-page spreads.",
+      "A LiDAR sensor detects a hand hovering over either side of the podium.",
+      "The album turns in the selected direction while preserving each photo’s framing.",
+    ],
+  ),
+  Project(
+    slug: 'wordpop',
+    name: "WordPop",
+    category: 'AI',
+    description:
+        "A webcam reads a row of magnetic letters and celebrates a word once the spelling stays steady.",
+    tags: ["Tesseract.js", "JavaScript", "Webcam"],
+    features: [
+      "Choose printed notes or magnetic letters, then frame one row in the camera preview.",
+      "Tesseract.js reads the letters in the browser. Camera images stay on the device.",
+      "When the spelling holds steady for ten seconds, the display celebrates the word.",
+    ],
 
-  static const List<String> projectCategories = [
-    'All',
-    'Mobile',
-    'IoT & Hardware',
-    'Desktop & AI',
-    'Healthcare',
-  ];
+    cover: (
+      caption: 'Turn magnetic letters into words with a webcam.',
+      label: 'CAMERA / OCR',
+      order: 6,
+    ),
+  ),
+  Project(
+    slug: 'sirkil-studio',
+    name: "Sirkil Studio",
+    category: 'AI',
+    description:
+        "A shared studio generates images, voiceovers and videos with individual histories and usage reporting.",
+    tags: ["Node.js", "Gemini", "Mediabunny"],
+    features: [
+      "Choose an image, voiceover or video workspace.",
+      "Revisit previous prompts and generated media in a personal history.",
+      "Compare usage by model and review estimated generation costs.",
+    ],
+  ),
+  Project(
+    slug: 'aptamil-pavilion',
+    name: "Aptamil Pavilion",
+    category: 'Events',
+    description:
+        "Staff register guests and link NFC tags that trigger personalized greetings on a separate welcome display.",
+    tags: ["React", "Capacitor", "NFC", "PostgreSQL"],
+    features: [
+      "Staff record arrivals and register guests as separate records.",
+      "Each guest receives a linked NFC tag.",
+      "A separate welcome display looks up the scanned tag and greets the guest by name.",
+    ],
+  ),
+  Project(
+    slug: 'sirkil-platform',
+    name: "Sirkil Platform",
+    category: 'Web',
+    description:
+        "An operations workspace connects project approvals, team tasks and website publishing.",
+    tags: ["React", "Firestore", "Google Sheets"],
+    features: [
+      "Organize project tasks, assignments and review stages.",
+      "Keep spreadsheet workflows connected to team records.",
+      "Prepare project content and control its visibility on the website.",
+    ],
+  ),
+  Project(
+    slug: 'sirkil-nfc',
+    name: "Sirkil NFC",
+    category: 'IoT & Hardware',
+    description:
+        "Teams manage client-specific NFC stickers and update the destinations behind their public links.",
+    tags: ["Python", "PostgreSQL", "NFC"],
+    features: [
+      "Assign each sticker a public code under the correct client.",
+      "Update the linked destination without rewriting the sticker.",
+      "Manage active and disabled links from the administration view.",
+    ],
+  ),
+  Project(
+    slug: 'ghaselny',
+    name: "Ghaselny",
+    category: 'Mobile',
+    description:
+        "Drivers book car washes and manage subscriptions while workers track their assigned jobs.",
+    tags: ["Flutter", "BLoC", "REST", "WebSockets"],
+    features: [
+      "Save a vehicle and service address.",
+      "Select a one-time wash or a plan and schedule a visit.",
+      "Follow the order from the customer and worker views.",
+    ],
+  ),
+  Project(
+    slug: 'miaad',
+    name: "Miaad",
+    category: 'Mobile',
+    description:
+        "Hosts plan events, preview invitation designs and organize guest contacts and catering.",
+    tags: ["Flutter", "Firebase Auth", "Firestore", "Provider"],
+    features: [
+      "Create an event and organize contacts.",
+      "Select an invitation design and preview the finished card.",
+      "Browse catering options and revisit saved events.",
+    ],
+  ),
+  Project(
+    slug: 'blind-assist',
+    name: "Blind Assist",
+    category: 'Accessibility',
+    description:
+        "A companion app speaks bus information in Arabic or English when a connected bracelet reads a card.",
+    tags: ["Flutter", "Firebase Realtime Database", "RFID", "TTS"],
+    features: [
+      "Listen for RFID scans from the configured bracelet through Firebase.",
+      "Compare the card with stored route information and speak the result.",
+      "Switch between Arabic and English or review previous alerts.",
+    ],
+  ),
+  Project(
+    slug: 'interactive-bubbles',
+    name: "Interactive Bubbles",
+    category: 'Interactive',
+    description:
+        "Visitors drag floating graphics across a fullscreen display and set off ripples.",
+    tags: ["Flutter", "CustomPainter", "Window Manager"],
+    features: [
+      "Load the background and floating artwork into a fullscreen Flutter window.",
+      "Drag a bubble to move it and push nearby shapes away.",
+      "Release the bubble and watch the custom painter animate the ripples.",
+    ],
 
-  static const List<CustomService> services = [
-    CustomService(
-      service: 'Languages & Frameworks',
-      logo: AppAssets.flutterLogo,
-      icon: Icons.code_rounded,
-      description: 'Flutter & Dart cross-platform mobile, desktop, and web applications.',
-      skills: ['Flutter', 'Dart', 'OOP', 'Async/Await', 'Platform Channels'],
+    cover: (
+      caption: 'Drag bubbles to send ripples across the screen.',
+      label: 'FLUTTER / INSTALLATION',
+      order: 5,
     ),
-    CustomService(
-      service: 'Backend & Cloud APIs',
-      logo: AppAssets.firebaseLogo,
-      icon: Icons.cloud_sync_rounded,
-      description: 'Firebase Suite and RESTful APIs integration with Dio & Retrofit.',
-      skills: ['Firebase Auth', 'Firestore', 'Realtime DB', 'REST APIs', 'Cloud Storage'],
-    ),
-    CustomService(
-      service: 'State Management',
-      logo: AppAssets.stateManagement,
-      icon: Icons.layers_rounded,
-      description: 'Predictable, reactive, and scalable enterprise-level state management.',
-      skills: ['BLoC', 'Cubit', 'Provider', 'Equatable'],
-    ),
-    CustomService(
-      service: 'Tools & DevOps',
-      logo: AppAssets.localStorageLogo,
-      icon: Icons.build_circle_rounded,
-      description: 'Industry-standard developer workflows, version control, and design handoff.',
-      skills: ['Git & GitHub', 'Android Studio', 'VS Code', 'Postman', 'Figma'],
-    ),
-    CustomService(
-      service: 'Local Storage & Offline',
-      logo: AppAssets.localStorageLogo,
-      icon: Icons.storage_rounded,
-      description: 'High-speed offline-first local databases and preference caching.',
-      skills: ['Hive DB', 'SharedPreferences', 'SQLite / Sqflite', 'Caching'],
-    ),
-    CustomService(
-      service: 'Architecture & Patterns',
-      logo: AppAssets.firebaseLogo,
-      icon: Icons.account_tree_rounded,
-      description: 'Robust software engineering architectures ensuring modularity and testability.',
-      skills: ['Clean Architecture', 'MVVM', 'SOLID Principles', 'Repository Pattern'],
-    ),
-  ];
+  ),
+  Project(
+    slug: 'digital-rain',
+    name: "Digital Rain",
+    category: 'Interactive',
+    description:
+        "A live camera mask reveals a visitor’s silhouette inside a field of falling particles.",
+    tags: ["Flutter", "Python", "OpenCV", "MediaPipe"],
+    features: [
+      "A Python service segments the camera feed into a silhouette mask.",
+      "The display receives PNG masks over a local WebSocket.",
+      "Flutter combines the mask with falling particles and lets the operator switch cameras.",
+    ],
+  ),
+  Project(
+    slug: 'qr-studio',
+    name: "QR Studio",
+    category: 'Web',
+    description:
+        "A browser workspace creates single or batch QR codes, scans existing ones and checks their contents on the device.",
+    tags: ["JavaScript", "QR encoding", "Spreadsheets"],
+    features: [
+      "Create a code from a single entry or import a spreadsheet for a batch.",
+      "Scan codes with bundled browser libraries.",
+      "Compare decoded contents with the expected data before distribution.",
+    ],
+  ),
+  Project(
+    slug: 'wall-of-commitment',
+    name: "Wall of Commitment",
+    category: 'Events',
+    description:
+        "A live wall turns form submissions into a rotating spotlight and a growing display of guest names.",
+    tags: ["JavaScript", "Canvas", "Jotform"],
+    features: [
+      "Poll a form for new submissions and queue each unseen entry.",
+      "Spotlight each guest before adding their name to the wall.",
+      "Switch between a grid and floating names while preserving the current list.",
+    ],
+  ),
+  Project(
+    slug: 'skin-optimizer-ai',
+    name: "Skin Optimizer AI",
+    category: 'AI',
+    description:
+        "A camera kiosk creates a stylized portrait from a visitor’s snapshot for an event demonstration.",
+    tags: ["JavaScript", "Express", "Gemini"],
+    features: [
+      "Capture a still from the camera with the visitor’s consent.",
+      "Retake the image or submit it for creative processing through Gemini.",
+      "Show the generated portrait and reset the kiosk for the next visitor.",
+    ],
+  ),
+  Project(
+    slug: 'inventory-rentals',
+    name: "Inventory & Rentals",
+    category: 'Desktop',
+    description:
+        "A desktop workspace keeps products, clients, rentals and invoices together with local storage and reporting.",
+    tags: ["Flutter", "Hive", "PDF", "Excel"],
+    features: [
+      "Organize products, categories and customer records.",
+      "Prepare invoices and track rental activity.",
+      "Review stock and reports using the local Hive database.",
+    ],
+  ),
+  Project(
+    slug: 'weather-tennis',
+    name: "Weather & Tennis",
+    category: 'Mobile',
+    description:
+        "A weather app pairs current conditions with an experimental tennis recommendation screen. The prediction result is currently simulated.",
+    tags: ["Flutter", "Provider", "Firebase Auth", "HTTP"],
+    features: [
+      "Sign in through Firebase Authentication.",
+      "Load weather conditions through an HTTP service and Provider.",
+      "Preview the tennis recommendation dialog using a fixed example result.",
+    ],
+  ),
+  Project(
+    slug: 'product-explorer',
+    name: "Product Explorer",
+    category: 'Mobile',
+    description:
+        "A two-column storefront fetches a product catalog and presents images, prices and ratings on compact cards.",
+    tags: ["Flutter", "Dart", "HTTP", "Fake Store API"],
+    features: [
+      "Fetch the catalog from the Fake Store API.",
+      "Parse the rating and price for each product.",
+      "Handle loading, empty and error states before showing the two-column grid.",
+    ],
+  ),
+];
 
-  static const List<Project> projects = [
-    Project(
-      name: 'AgriHope',
-      imageUrl: '',
-      category: 'Desktop & AI',
-      isFeatured: true,
-      primaryIcon: Icons.eco_rounded,
-      tags: ['Flutter Desktop', 'AI Models', 'IoT Hardware', 'Chatbot', 'Weather API'],
-      description:
-          'Smart precision farming desktop app integrating AI models (crop recommendation, soil prediction, disease detection), conversational chatbot, and hardware telemetry.',
-      githubRepoLink: 'https://github.com/tanany1/agri_hope.git',
-      previewLink: 'https://github.com/tanany1/agri_hope',
-      features: [
-        'AI Crop & Soil health diagnosis',
-        'Real-time IoT sensors telemetry',
-        'Interactive AI farming assistant chatbot',
-        'Live weather forecasts & irrigation alerts',
-      ],
-    ),
-    Project(
-      name: 'Talabat Tap & Match',
-      imageUrl: '',
-      category: 'Desktop & AI',
-      isFeatured: true,
-      primaryIcon: Icons.sports_esports_rounded,
-      tags: ['Flutter Desktop', 'Interactive Game', 'Talabat Campaign', 'Animations'],
-      description:
-          'High-engagement desktop game built for Talabat Egypt’s nationwide marketing campaign featuring smooth emoji-matching mechanics and instant reward tracking.',
-      githubRepoLink: 'https://github.com/tanany1/talabat_tab_match.git',
-      features: [
-        'Real-time timer and scoring engine',
-        'Custom 60fps card flip animations',
-        'Interactive brand marketing touchpoint',
-        'High-score leaderboard integration',
-      ],
-    ),
-    Project(
-      name: 'Booth Usher App',
-      imageUrl: '',
-      category: 'IoT & Hardware',
-      isFeatured: true,
-      primaryIcon: Icons.nfc_rounded,
-      tags: ['Flutter Mobile', 'NFC Tech', 'Event Operations', 'Real-time Points'],
-      description:
-          'NFC-driven mobile application used in large advertising activations and exhibitions to scan attendee cards, manage game points, and redeem prizes in real time.',
-      githubRepoLink: 'https://github.com/tanany1/booth_usher.git',
-      features: [
-        'Instant NFC tag read/write protocol',
-        'Fast attendee balance management',
-        'Offline fallback caching',
-        'Cloud synchronization dashboard',
-      ],
-    ),
-    Project(
-      name: 'Neuro Balance',
-      imageUrl: '',
-      category: 'Healthcare',
-      isFeatured: true,
-      primaryIcon: Icons.medical_services_rounded,
-      tags: ['Flutter Mobile', 'Healthcare', 'Doctor Chat', 'Firebase', 'Clean Arch'],
-      description:
-          'Comprehensive health companion for Multiple Sclerosis (MS) patients to record daily symptoms, track medication schedules, consult doctors, and view physical therapy videos.',
-      githubRepoLink: 'https://github.com/tanany1/neuro_balance.git',
-      features: [
-        'Symptom log & health trend visualization',
-        'Medication reminder push notifications',
-        'Direct doctor consultation chat',
-        'Curated physical therapy video library',
-      ],
-    ),
-    Project(
-      name: 'Dr. Buzzy',
-      imageUrl: '',
-      category: 'Healthcare',
-      isFeatured: true,
-      primaryIcon: Icons.child_care_rounded,
-      tags: ['Flutter Mobile', 'Pediatric Health', 'Gamification', 'Interactive UI'],
-      description:
-          'Gamified educational health application for children (ages 5–10) simplifying chronic conditions like diabetes and childhood obesity through fun storytelling and mini-games.',
-      githubRepoLink: 'https://github.com/tanany1/dr_buzzy.git',
-      features: [
-        'Kid-friendly animated character illustrations',
-        'Educational interactive story modules',
-        'Healthy nutrition mini-games',
-        'Parental progress dashboard',
-      ],
-    ),
-    Project(
-      name: 'Smart Farming IoT',
-      imageUrl: '',
-      category: 'IoT & Hardware',
-      isFeatured: true,
-      primaryIcon: Icons.sensors_rounded,
-      tags: ['Flutter Mobile', 'IoT Sensors', 'Firebase Realtime', 'Hardware Control'],
-      description:
-          'IoT-connected mobile application communicating with ESP32 microcontrollers to remotely monitor moisture/temperature sensors and toggle irrigation pumps.',
-      githubRepoLink: 'https://github.com/tanany1/smart_farming.git',
-      features: [
-        'Realtime Firebase DB sensor streaming',
-        'Automated & manual pump relay triggers',
-        'Soil moisture threshold alerts',
-        'Historical environmental graph charts',
-      ],
-    ),
-    Project(
-      name: 'Smart Garden',
-      imageUrl: '',
-      category: 'IoT & Hardware',
-      isFeatured: false,
-      primaryIcon: Icons.yard_rounded,
-      tags: ['Flutter Mobile', 'Hardware Integration', 'Firebase Console', 'Automation'],
-      description:
-          'Hardware-software hybrid system for smart garden automation using Firebase Realtime Database to send live control signals to solenoids and water valves.',
-      githubRepoLink: 'https://github.com/tanany1/smart_farming.git',
-      features: [
-        'One-touch valve control',
-        'Scheduled watering automation',
-        'Live system status heartbeat',
-      ],
-    ),
-    Project(
-      name: 'NFC Manager Pro',
-      imageUrl: '',
-      category: 'IoT & Hardware',
-      isFeatured: false,
-      primaryIcon: Icons.contactless_rounded,
-      tags: ['Flutter Mobile', 'NFC Protocols', 'NDEF Records', 'Hardware'],
-      description:
-          'Utility mobile app to read, format, write, and duplicate standard NFC cards (NTAG, Mifare) with custom payload encryption.',
-      githubRepoLink: 'https://github.com/tanany1/nfc.git',
-      features: [
-        'NDEF text, URL, and raw payload writing',
-        'Tag lock and memory inspection',
-        'Saved tag history repository',
-      ],
-    ),
-    Project(
-      name: 'Pregnancy Companion',
-      imageUrl: '',
-      category: 'Healthcare',
-      isFeatured: false,
-      primaryIcon: Icons.pregnant_woman_rounded,
-      tags: ['Flutter Mobile', 'Maternal Health', 'Trimester Guide', 'Medication Safety'],
-      description:
-          'Empowering expecting mothers with week-by-week fetal development milestones, approved medication directory, and trimester-specific nutrition advice.',
-      githubRepoLink: 'https://github.com/tanany1/pregnancy.git',
-      features: [
-        'Week-by-week baby growth graphics',
-        'Safety medication search engine',
-        'Kick counter and contraction timer',
-      ],
-    ),
-    Project(
-      name: 'Vitalogy Supplement Guide',
-      imageUrl: '',
-      category: 'Healthcare',
-      isFeatured: false,
-      primaryIcon: Icons.healing_rounded,
-      tags: ['Flutter Mobile', 'Vitamins & Minerals', 'Health Advice', 'REST API'],
-      description:
-          'Vitamin and dietary supplement analyzer providing symptom-based deficiency detection, dosage guidelines, and food source recommendations.',
-      githubRepoLink: 'https://github.com/tanany1/vitamin.git',
-      features: [
-        'Interactive vitamin deficiency quiz',
-        'Comprehensive supplement encyclopedia',
-        'Personalized daily vitamin plan',
-      ],
-    ),
-    Project(
-      name: 'Sugar Pop Diabetes Log',
-      imageUrl: '',
-      category: 'Healthcare',
-      isFeatured: false,
-      primaryIcon: Icons.monitor_heart_rounded,
-      tags: ['Flutter Mobile', 'Glucose Tracking', 'Health Analytics', 'Local DB'],
-      description:
-          'Daily diabetes management application enabling rapid blood glucose logging, insulin unit tracking, and automated weekly HbA1c approximations.',
-      githubRepoLink: 'https://github.com/tanany1/Sugar_pop.git',
-      features: [
-        'Meal-tagged glucose logging (pre/post)',
-        'Visual blood sugar trend graphs',
-        'PDF report export for doctors',
-      ],
-    ),
-    Project(
-      name: 'Talabat Vending Machine',
-      imageUrl: '',
-      category: 'Desktop & AI',
-      isFeatured: false,
-      primaryIcon: Icons.local_convenience_store_rounded,
-      tags: ['Flutter Desktop', 'Vending Hardware', 'Interactive Quiz', 'Custom UI'],
-      description:
-          'Custom desktop kiosk application built for interactive physical vending machines with timed promotional trivia questions that unlock prizes upon winning.',
-      githubRepoLink: 'https://github.com/tanany1/talabat.git',
-      features: [
-        'Touchscreen kiosk interface design',
-        'Hardware serial port dispenser trigger',
-        'Dynamic quiz randomized pool',
-      ],
-    ),
-    Project(
-      name: 'Feastly App',
-      imageUrl: '',
-      category: 'Mobile',
-      isFeatured: false,
-      primaryIcon: Icons.restaurant_menu_rounded,
-      tags: ['Flutter Mobile', 'TheMealDB API', 'BLoC State', 'Recipe Explorer'],
-      description:
-          'Delightful recipe and culinary guide consuming public meal APIs to discover recipes, dietary categories, cooking video steps, and ingredients.',
-      githubRepoLink: 'https://github.com/Galal-20/feastly.git',
-      previewLink: 'https://github.com/Galal-20/feastly',
-      features: [
-        'Ingredient and category search filters',
-        'Step-by-step cooking guide with YouTube embeds',
-        'Bookmark favorite recipes locally',
-      ],
-    ),
-    Project(
-      name: 'Islami App',
-      imageUrl: '',
-      category: 'Mobile',
-      isFeatured: false,
-      primaryIcon: Icons.mosque_rounded,
-      tags: ['Flutter Mobile', 'Quran Audio', 'Prayer Times', 'Tasbeeh Counter'],
-      description:
-          'Complete Islamic companion app featuring full Quran recitation with audio players, accurate geolocation prayer times, and digital electronic tasbeeh.',
-      githubRepoLink: 'https://github.com/tanany1/Islami-app.git',
-      features: [
-        'Surah audio streaming and local playback',
-        'Interactive electronic tasbeeh counter',
-        'Daily morning and evening Azkar',
-      ],
-    ),
-    Project(
-      name: 'Todo',
-      imageUrl: '',
-      category: 'Mobile',
-      isFeatured: false,
-      primaryIcon: Icons.task_alt_rounded,
-      tags: ['Flutter Mobile', 'Hive DB', 'CRUD Operations', 'Dark Theme'],
-      description:
-          'High-performance task and goal management app with priority color-coding, calendar views, and persistent offline storage using Hive database.',
-      githubRepoLink: 'https://github.com/tanany1/ToDo-App.git',
-      features: [
-        'Fast persistent Hive storage',
-        'Priority tagging and category grouping',
-        'Due-date reminder alarms',
-      ],
-    ),
-    Project(
-      name: 'News Pulse World',
-      imageUrl: '',
-      category: 'Mobile',
-      isFeatured: false,
-      primaryIcon: Icons.newspaper_rounded,
-      tags: ['Flutter Mobile', 'News API', 'Dio / Retrofit', 'Category Filter'],
-      description:
-          'Modern live news aggregator presenting headlines across politics, tech, science, and sports with clean reader view and bookmarking.',
-      githubRepoLink: 'https://github.com/tanany1/news_app.git',
-      features: [
-        'Real-time news feeds with pagination',
-        'In-app webview article browser',
-        'Cached news for offline reading',
-      ],
-    ),
-    Project(
-      name: 'Movie Hub',
-      imageUrl: '',
-      category: 'Mobile',
-      isFeatured: false,
-      primaryIcon: Icons.movie_filter_rounded,
-      tags: ['Flutter Mobile', 'TMDB API', 'Video Trailers', 'Shimmer Loading'],
-      description:
-          'Feature-packed movie and TV series explorer backed by TMDB REST API, showcasing top-rated titles, cast details, trailers, and user reviews.',
-      githubRepoLink: 'https://github.com/tanany1/movie_task.git',
-      features: [
-        'Dynamic movie search with debounce',
-        'Cast & crew biographies',
-        'Shimmer skeleton loading states',
-      ],
-    ),
-  ];
-}
+final selectedProjects = projects.where((p) => p.cover != null).toList()
+  ..sort((a, b) => a.cover!.order.compareTo(b.cover!.order));
+
+final projectCategories = projects.map((p) => p.category).toSet().toList()
+  ..sort();
