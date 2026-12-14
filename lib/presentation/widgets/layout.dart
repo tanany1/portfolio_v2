@@ -257,6 +257,6 @@ class ResumeLink extends StatelessWidget {
     onPressed: () => openLink(context, SocialLinks.resume),
     iconAlignment: IconAlignment.end,
     icon: const Icon(Icons.north_east, size: 20),
-    label: const Text('Résumé'),
+    label: const Text('Resume'),
   );
 }
